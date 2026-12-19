@@ -28,7 +28,7 @@ public class BedrockBridging implements ClientModInitializer {
             BlockState supportState = world.getBlockState(support);
             if (!supportState.isSolidBlock(world, support)) return ActionResult.PASS;
 
-            Direction face = Direction.fromRotation(player.getYaw()).getOpposite();
+            Direction face = player.getHorizontalFacing().getOpposite();
             BlockPos target = support.offset(face);
             if (!world.getBlockState(target).isReplaceable()) return ActionResult.PASS;
 
